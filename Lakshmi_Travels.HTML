@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakshmi Travels</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { font-family: Arial, sans-serif; }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e0e0e0; /* fallback color */
+  }
+
+  /* Booking Form Overlay */
+  .booking-form {
+    position: absolute;
+    z-index: 2;
+    background: rgba(255,255,255,0.95);
+    padding: 20px 30px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 900px;
+    width: 90%;
+    text-align: center;
+  }
+
+  .booking-form input, .booking-form button {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  .booking-form input {
+    flex: 1 1 180px;
+  }
+
+  .booking-form button {
+    background: #FF9933;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    flex: 1 1 120px;
+    transition: 0.3s;
+  }
+
+  .booking-form button:hover {
+    background: #e68a00;
+  }
+
+  @media(max-width: 768px){
+    .booking-form {
+      flex-direction: column;
+    }
+    .booking-form input, .booking-form button {
+      width: 100%;
+    }
+  }
+
+  /* SVG Bus Background */
+  .bus-svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero Section with SVG Bus -->
+<div class="hero">
+  <svg class="bus-svg" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect width="1200" height="500" fill="#87CEEB"/>
+    
+    <!-- Road -->
+    <rect y="400" width="1200" height="100" fill="#555"/>
+    <line x1="0" y1="450" x2="1200" y2="450" stroke="#fff" stroke-width="5" stroke-dasharray="20,20"/>
+
+    <!-- Bus Body -->
+    <rect x="150" y="300" width="900" height="120" rx="20" ry="20" fill="#FF9933" stroke="#333" stroke-width="4"/>
+    
+    <!-- Bus Windows -->
+    <rect x="180" y="320" width="100" height="60" fill="#fff"/>
+    <rect x="300" y="320" width="100" height="60" fill="#fff"/>
+    <rect x="420" y="320" width="100" height="60" fill="#fff"/>
+    <rect x="540" y="320" width="100" height="60" fill="#fff"/>
+    <rect x="660" y="320" width="100" height="60" fill="#fff"/>
+    <rect x="780" y="320" width="100" height="60" fill="#fff"/>
+    <rect x="900" y="320" width="100" height="60" fill="#fff"/>
+
+    <!-- Wheels -->
+    <circle cx="250" cy="440" r="30" fill="#333"/>
+    <circle cx="900" cy="440" r="30" fill="#333"/>
+
+    <!-- SVG Logo on Bus -->
+    <g transform="translate(500,340) scale(0.3)">
+      <path d="M-140,50 C-80,130 80,130 140,50 C80,70 -80,70 -140,50Z" fill="url(#diyaGradient)"/>
+      <path d="M0,-120 C30,-90 30,-50 0,-20 C-30,-50 -30,-90 0,-120Z" fill="#F4B400"/>
+      <path d="M0,-105 C15,-80 15,-50 0,-35 C-15,-50 -15,-80 0,-105Z" fill="#FFD966"/>
+      <text x="-70" y="50" font-size="70" font-family="Arial Black" fill="#111">L</text>
+      <text x="20" y="50" font-size="70" font-family="Arial Black" fill="#111">K</text>
+      <defs>
+        <linearGradient id="diyaGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9933"/>
+          <stop offset="50%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#138808"/>
+        </linearGradient>
+      </defs>
+    </g>
+  </svg>
+
+  <!-- Booking Form -->
+  <form class="booking-form">
+    <input type="text" placeholder="Boarding">
+    <input type="text" placeholder="Destination">
+    <input type="date" placeholder="Date">
+    <input type="time" placeholder="Time">
+    <button type="submit">Continue</button>
+  </form>
+</div>
+
+</body>
+</html>
